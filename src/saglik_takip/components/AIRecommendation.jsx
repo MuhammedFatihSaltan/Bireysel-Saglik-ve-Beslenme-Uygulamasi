@@ -59,7 +59,7 @@ const AIRecommendation = ({ metrics, triggerMetric }) => {
               AI Sağlık Asistanı 
               <span className="px-2 py-0.5 rounded-full bg-[#a78bfa]/20 text-[#a78bfa] text-[10px] uppercase font-bold tracking-widest">Beta</span>
             </h2>
-            <p className="text-[#8F9BAC] text-sm">Gemini ile verilerinizi analiz edin.</p>
+            <p className="text-[#8F9BAC] text-sm">Groq AI ile verilerinizi analiz edin.</p>
           </div>
         </div>
 

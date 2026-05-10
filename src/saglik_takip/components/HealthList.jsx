@@ -68,6 +68,7 @@ const HealthList = ({ metrics, onDelete, onAiClick }) => {
             <tr>
               <th className="px-4 py-3 rounded-tl-lg">Tarih</th>
               <th className="px-4 py-3">Nabız</th>
+              <th className="px-4 py-3">Tansiyon</th>
               <th className="px-4 py-3">Kilo</th>
               <th className="px-4 py-3">Uyku</th>
               <th className="px-4 py-3">Adım</th>
@@ -77,16 +78,19 @@ const HealthList = ({ metrics, onDelete, onAiClick }) => {
           <tbody>
             {currentMetrics.length === 0 ? (
               <tr>
-                <td colSpan="6" className="text-center py-8 text-gray-500">Henüz veri bulunmuyor.</td>
+                <td colSpan="7" className="text-center py-8 text-gray-500">Henüz veri bulunmuyor.</td>
               </tr>
             ) : (
               currentMetrics.map((m) => (
                 <tr key={m.id} className="border-b border-white/5 hover:bg-white/5 transition-colors">
                   <td className="px-4 py-3 font-medium text-white">{m.date}</td>
                   <td className="px-4 py-3">{m.heart_rate || '-'}</td>
+                  <td className="px-4 py-3">
+                    {m.systolic_bp && m.diastolic_bp ? `${m.systolic_bp}/${m.diastolic_bp}` : '-'}
+                  </td>
                   <td className="px-4 py-3">{m.weight || '-'}</td>
                   <td className="px-4 py-3">{m.sleep_hours || '-'}</td>
-                  <td className="px-4 py-3">{m.steps || '-'}</td>
+                  <td className="px-4 py-3">{m.step_count || '-'}</td>
                   <td className="px-4 py-3 text-right flex justify-end gap-2">
                     <button 
                       onClick={() => onAiClick(m)}

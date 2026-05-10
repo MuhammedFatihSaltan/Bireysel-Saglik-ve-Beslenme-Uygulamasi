@@ -59,6 +59,28 @@ const HealthCharts = ({ metrics }) => {
     ]
   };
 
+  const bloodPressureData = {
+    labels,
+    datasets: [
+      {
+        label: 'Büyük Tansiyon (mmHg)',
+        data: sortedMetrics.map(m => m.systolic_bp),
+        borderColor: '#f43f5e',
+        backgroundColor: 'rgba(244, 63, 94, 0.1)',
+        fill: true,
+        tension: 0.4,
+      },
+      {
+        label: 'Küçük Tansiyon (mmHg)',
+        data: sortedMetrics.map(m => m.diastolic_bp),
+        borderColor: '#fb923c',
+        backgroundColor: 'rgba(251, 146, 60, 0.1)',
+        fill: true,
+        tension: 0.4,
+      }
+    ]
+  };
+
   const chartOptions = {
     responsive: true,
     maintainAspectRatio: false,
@@ -69,7 +91,7 @@ const HealthCharts = ({ metrics }) => {
       tooltip: {
         backgroundColor: '#161a28',
         titleColor: '#fff',
-        bodyColor: '#2DD4BF',
+        bodyColor: '#fff',
         borderColor: 'rgba(255,255,255,0.1)',
         borderWidth: 1
       }
@@ -109,6 +131,9 @@ const HealthCharts = ({ metrics }) => {
           </div>
           <div className="h-64 bg-[#0e1120] rounded-xl p-4 border border-white/5 relative">
             <Line data={heartRateData} options={chartOptions} />
+          </div>
+          <div className="h-64 bg-[#0e1120] rounded-xl p-4 border border-white/5 relative lg:col-span-2">
+            <Line data={bloodPressureData} options={chartOptions} />
           </div>
         </div>
       )}

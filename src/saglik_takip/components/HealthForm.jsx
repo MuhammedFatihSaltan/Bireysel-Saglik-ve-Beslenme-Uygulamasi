@@ -8,10 +8,13 @@ const HealthForm = ({ onSubmit, isLoading }) => {
     blood_sugar: '',
     weight: '',
     height: '',
-    spo2: '',
+    systolic_bp: '',
+    diastolic_bp: '',
     temperature: '',
     sleep_hours: '',
-    steps: ''
+    step_count: '',
+    gender: '',
+    age: ''
   });
 
   const [errors, setErrors] = useState({});
@@ -34,8 +37,11 @@ const HealthForm = ({ onSubmit, isLoading }) => {
         case 'height':
           if (num < 50 || num > 250) error = 'Boy 50-250 cm arası olmalıdır.';
           break;
-        case 'spo2':
-          if (num < 50 || num > 100) error = 'SpO2 %50-100 arası olmalıdır.';
+        case 'systolic_bp':
+          if (num < 60 || num > 250) error = 'Büyük tansiyon 60-250 arası olmalıdır.';
+          break;
+        case 'diastolic_bp':
+          if (num < 40 || num > 150) error = 'Küçük tansiyon 40-150 arası olmalıdır.';
           break;
         case 'temperature':
           if (num < 30 || num > 43) error = 'Ateş 30-43°C arası olmalıdır.';
@@ -43,8 +49,11 @@ const HealthForm = ({ onSubmit, isLoading }) => {
         case 'sleep_hours':
           if (num < 0 || num > 24) error = 'Uyku süresi 0-24 saat arası olmalıdır.';
           break;
-        case 'steps':
+        case 'step_count':
           if (num < 0 || num > 100000) error = 'Geçerli bir adım sayısı girin.';
+          break;
+        case 'age':
+          if (num < 0 || num > 120) error = 'Yaş 0-120 arası olmalıdır.';
           break;
         default:
           break;
@@ -98,10 +107,13 @@ const HealthForm = ({ onSubmit, isLoading }) => {
       blood_sugar: '',
       weight: '',
       height: '',
-      spo2: '',
+      systolic_bp: '',
+      diastolic_bp: '',
       temperature: '',
       sleep_hours: '',
-      steps: ''
+      step_count: '',
+      gender: '',
+      age: ''
     });
   };
 
@@ -151,9 +163,15 @@ const HealthForm = ({ onSubmit, isLoading }) => {
           </div>
 
           <div className="flex flex-col gap-1">
-            <label className="text-[13px] text-gray-400 font-medium ml-1">SpO2 (%)</label>
-            <input type="number" name="spo2" value={formData.spo2} onChange={handleChange} placeholder="Örn: 98" className={inputClasses} />
-            {errors.spo2 && <span className="text-red-400 text-xs flex items-center gap-1 mt-1"><AlertCircle size={12}/>{errors.spo2}</span>}
+            <label className="text-[13px] text-gray-400 font-medium ml-1">Büyük Tansiyon (mmHg)</label>
+            <input type="number" name="systolic_bp" value={formData.systolic_bp} onChange={handleChange} placeholder="Örn: 120" className={inputClasses} />
+            {errors.systolic_bp && <span className="text-red-400 text-xs flex items-center gap-1 mt-1"><AlertCircle size={12}/>{errors.systolic_bp}</span>}
+          </div>
+
+          <div className="flex flex-col gap-1">
+            <label className="text-[13px] text-gray-400 font-medium ml-1">Küçük Tansiyon (mmHg)</label>
+            <input type="number" name="diastolic_bp" value={formData.diastolic_bp} onChange={handleChange} placeholder="Örn: 80" className={inputClasses} />
+            {errors.diastolic_bp && <span className="text-red-400 text-xs flex items-center gap-1 mt-1"><AlertCircle size={12}/>{errors.diastolic_bp}</span>}
           </div>
 
           <div className="flex flex-col gap-1">
@@ -170,8 +188,23 @@ const HealthForm = ({ onSubmit, isLoading }) => {
 
           <div className="flex flex-col gap-1">
             <label className="text-[13px] text-gray-400 font-medium ml-1">Adım Sayısı</label>
-            <input type="number" name="steps" value={formData.steps} onChange={handleChange} placeholder="Örn: 8000" className={inputClasses} />
-            {errors.steps && <span className="text-red-400 text-xs flex items-center gap-1 mt-1"><AlertCircle size={12}/>{errors.steps}</span>}
+            <input type="number" name="step_count" value={formData.step_count} onChange={handleChange} placeholder="Örn: 8000" className={inputClasses} />
+            {errors.step_count && <span className="text-red-400 text-xs flex items-center gap-1 mt-1"><AlertCircle size={12}/>{errors.step_count}</span>}
+          </div>
+
+          <div className="flex flex-col gap-1">
+            <label className="text-[13px] text-gray-400 font-medium ml-1">Cinsiyet</label>
+            <select name="gender" value={formData.gender} onChange={handleChange} className={inputClasses}>
+              <option value="">Seçiniz</option>
+              <option value="Erkek">Erkek</option>
+              <option value="Kadın">Kadın</option>
+            </select>
+          </div>
+
+          <div className="flex flex-col gap-1">
+            <label className="text-[13px] text-gray-400 font-medium ml-1">Yaş</label>
+            <input type="number" name="age" value={formData.age} onChange={handleChange} placeholder="Örn: 30" className={inputClasses} />
+            {errors.age && <span className="text-red-400 text-xs flex items-center gap-1 mt-1"><AlertCircle size={12}/>{errors.age}</span>}
           </div>
         </div>
 
