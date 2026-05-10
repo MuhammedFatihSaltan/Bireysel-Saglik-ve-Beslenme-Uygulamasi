@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LogOut, User, X, HeartPulse, Salad, Dumbbell, ChevronRight, ChevronLeft, Sparkles, Activity, Flame, Moon, Footprints, Apple, Beef, Wheat, Droplets, Timer, TrendingUp, ScanLine, BrainCircuit, Star, RefreshCw, MessageSquareQuote, Quote, Edit2, Mail, Phone, Github, Linkedin } from 'lucide-react';
+import { LogOut, User, X, ChevronRight, Quote, Mail, Phone, Github, Linkedin, HeartPulse, Salad, Dumbbell, Sparkles } from 'lucide-react';
 import { supabase } from '../supabaseClient';
 import laptopMockup from '../assets/laptop_mockup.png';
 import imgSaglik from '../assets/feature_saglik_takip.png';
@@ -8,6 +8,7 @@ import imgBeslenme from '../assets/feature_beslenme.png';
 import imgEgzersiz from '../assets/feature_egzersiz.png';
 import imgAiKalori from '../assets/feature_ai_kalori.png';
 import Comments from '../components/Comments';
+import Dashboard from '../dashboard/Dashboard';
 
 const featureCards = [
   {
@@ -68,36 +69,7 @@ const HomePage = () => {
   const [user, setUser] = useState(null);
   const [userProfile, setUserProfile] = useState(null);
   const [showPopup, setShowPopup] = useState(false);
-  const [dashDate, setDashDate] = useState(new Date());
-
   // Comment states removed
-
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  const prevDay = () => {
-    const d = new Date(dashDate);
-    d.setDate(d.getDate() - 1);
-    setDashDate(d);
-  };
-
-  const nextDay = () => {
-    const d = new Date(dashDate);
-    d.setDate(d.getDate() + 1);
-    const next = new Date(d);
-    next.setHours(0, 0, 0, 0);
-    if (next <= today) setDashDate(d);
-  };
-
-  const isToday = () => {
-    const d = new Date(dashDate);
-    d.setHours(0, 0, 0, 0);
-    return d.getTime() === today.getTime();
-  };
-
-  const formatDate = (date) =>
-    date.toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-
   useEffect(() => {
     const fetchUserData = async () => {
       const { data: { user } } = await supabase.auth.getUser();
@@ -356,7 +328,7 @@ const HomePage = () => {
                   <p className="text-[#8F9BAC] text-[13px] leading-relaxed flex-1">{card.desc}</p>
 
                   {/* Buton */}
-                  {card.route === '/saglik-takip' || card.route === '/beslenme' ? (
+                  {card.route === '/saglik-takip' || card.route === '/beslenme' || card.route === '/egzersiz' || card.route === '/ai-kalori' ? (
                     <button
                       onClick={() => navigate(card.route)}
                       className={`mt-1 w-full py-2.5 rounded-xl text-[13px] font-bold bg-gradient-to-r ${card.color} text-black shadow-[0_0_15px_rgba(45,212,191,0.2)] hover:shadow-[0_0_25px_rgba(45,212,191,0.4)] transition-all duration-300 hover:scale-[1.02]`}
@@ -381,217 +353,7 @@ const HomePage = () => {
       </section>
 
       {/* ── Dashboard Section ── */}
-      <section id="dashboard" className="flex justify-center px-6 pb-28">
-        <div className="max-w-[1100px] w-full">
-
-          {/* Başlık + Tarih Navigasyon */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-            <div>
-              <span className="inline-block text-[#2DD4BF] text-2xl font-black tracking-[0.15em] uppercase mb-3">Dashboard</span>
-              <p className="text-[#8F9BAC] text-sm max-w-md">
-                Özellik sayfaları aktif olduğunda buradaki veriler otomatik olarak güncellenecek.
-              </p>
-            </div>
-
-            {/* Gün Navigasyon */}
-            <div className="flex items-center gap-3 bg-[#161a28] border border-white/5 rounded-2xl px-4 py-3 self-start sm:self-auto">
-              <button
-                onClick={prevDay}
-                className="p-1.5 rounded-lg hover:bg-white/10 text-gray-400 hover:text-white transition-colors"
-              >
-                <ChevronLeft size={18} />
-              </button>
-              <span className="text-white text-sm font-semibold min-w-[200px] text-center capitalize">
-                {isToday() ? '📅 Bugün' : formatDate(dashDate)}
-              </span>
-              <button
-                onClick={nextDay}
-                disabled={isToday()}
-                className="p-1.5 rounded-lg hover:bg-white/10 text-gray-400 hover:text-white transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
-              >
-                <ChevronRight size={18} />
-              </button>
-            </div>
-          </div>
-
-          {/* Kaydırmalı Kart Alanı */}
-          <div className="overflow-x-auto pb-4" style={{ scrollbarWidth: 'thin', scrollbarColor: '#2DD4BF22 transparent' }}>
-            <div className="flex gap-5 min-w-max">
-
-              {/* ── Kart 1: Sağlık Takip ── */}
-              <div className="w-72 bg-[#161a28] border border-white/5 rounded-2xl p-6 flex flex-col gap-5 shrink-0 hover:border-[#2DD4BF]/20 transition-colors">
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-[#0D9488]/15 flex items-center justify-center">
-                    <HeartPulse size={20} className="text-[#2DD4BF]" />
-                  </div>
-                  <div>
-                    <p className="text-white font-bold text-[15px]">Sağlık Takip</p>
-                    <p className="text-gray-500 text-[11px]">{formatDate(dashDate)}</p>
-                  </div>
-                </div>
-                <div className="flex flex-col gap-4">
-                  {/* Kalp Atışı */}
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-gray-400 text-[13px]">
-                      <Activity size={14} className="text-[#2DD4BF]" /> Kalp Atışı
-                    </div>
-                    <span className="text-gray-500 text-[13px] italic">— Veri yok</span>
-                  </div>
-                  {/* Adım */}
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-gray-400 text-[13px]">
-                      <Footprints size={14} className="text-[#2DD4BF]" /> Adım Sayısı
-                    </div>
-                    <span className="text-gray-500 text-[13px] italic">— Veri yok</span>
-                  </div>
-                  {/* Uyku */}
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-gray-400 text-[13px]">
-                      <Moon size={14} className="text-[#2DD4BF]" /> Uyku Kalitesi
-                    </div>
-                    <span className="text-gray-500 text-[13px] italic">— Veri yok</span>
-                  </div>
-                </div>
-                <div className="mt-auto pt-3 border-t border-white/5">
-                  <span className="text-[11px] text-[#2DD4BF]/60 flex items-center gap-1">
-                    <TrendingUp size={11} /> Sağlık Takip aktif olunca dolar
-                  </span>
-                </div>
-              </div>
-
-              {/* ── Kart 2: Beslenme ── */}
-              <div className="w-72 bg-[#161a28] border border-white/5 rounded-2xl p-6 flex flex-col gap-5 shrink-0 hover:border-[#34d399]/20 transition-colors">
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-[#0D9488]/15 flex items-center justify-center">
-                    <Salad size={20} className="text-[#34d399]" />
-                  </div>
-                  <div>
-                    <p className="text-white font-bold text-[15px]">Beslenme Planlama</p>
-                    <p className="text-gray-500 text-[11px]">{formatDate(dashDate)}</p>
-                  </div>
-                </div>
-                <div className="flex flex-col gap-4">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-gray-400 text-[13px]">
-                      <Apple size={14} className="text-[#34d399]" /> Kalori Alımı
-                    </div>
-                    <span className="text-gray-500 text-[13px] italic">— Veri yok</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-gray-400 text-[13px]">
-                      <Beef size={14} className="text-[#34d399]" /> Protein
-                    </div>
-                    <span className="text-gray-500 text-[13px] italic">— Veri yok</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-gray-400 text-[13px]">
-                      <Wheat size={14} className="text-[#34d399]" /> Karbonhidrat
-                    </div>
-                    <span className="text-gray-500 text-[13px] italic">— Veri yok</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-gray-400 text-[13px]">
-                      <Droplets size={14} className="text-[#34d399]" /> Yağ
-                    </div>
-                    <span className="text-gray-500 text-[13px] italic">— Veri yok</span>
-                  </div>
-                </div>
-                <div className="mt-auto pt-3 border-t border-white/5">
-                  <span className="text-[11px] text-[#34d399]/60 flex items-center gap-1">
-                    <TrendingUp size={11} /> Beslenme Planlama aktif olunca dolar
-                  </span>
-                </div>
-              </div>
-
-              {/* ── Kart 3: Egzersiz ── */}
-              <div className="w-72 bg-[#161a28] border border-white/5 rounded-2xl p-6 flex flex-col gap-5 shrink-0 hover:border-[#0891b2]/20 transition-colors">
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-[#0891b2]/15 flex items-center justify-center">
-                    <Dumbbell size={20} className="text-[#0891b2]" />
-                  </div>
-                  <div>
-                    <p className="text-white font-bold text-[15px]">Egzersiz Rehberim</p>
-                    <p className="text-gray-500 text-[11px]">{formatDate(dashDate)}</p>
-                  </div>
-                </div>
-                <div className="flex flex-col gap-4">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-gray-400 text-[13px]">
-                      <Timer size={14} className="text-[#0891b2]" /> Antrenman Süresi
-                    </div>
-                    <span className="text-gray-500 text-[13px] italic">— Veri yok</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-gray-400 text-[13px]">
-                      <Flame size={14} className="text-[#0891b2]" /> Yakılan Kalori
-                    </div>
-                    <span className="text-gray-500 text-[13px] italic">— Veri yok</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-gray-400 text-[13px]">
-                      <TrendingUp size={14} className="text-[#0891b2]" /> Tamamlanan Set
-                    </div>
-                    <span className="text-gray-500 text-[13px] italic">— Veri yok</span>
-                  </div>
-                </div>
-                <div className="mt-auto pt-3 border-t border-white/5">
-                  <span className="text-[11px] text-[#0891b2]/60 flex items-center gap-1">
-                    <TrendingUp size={11} /> Egzersiz Rehberim aktif olunca dolar
-                  </span>
-                </div>
-              </div>
-
-              {/* ── Kart 4: AI Kalori ── */}
-              <div className="w-72 bg-[#161a28] border border-white/5 rounded-2xl p-6 flex flex-col gap-5 shrink-0 hover:border-[#7c3aed]/20 transition-colors">
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-[#7c3aed]/15 flex items-center justify-center">
-                    <BrainCircuit size={20} className="text-[#a78bfa]" />
-                  </div>
-                  <div>
-                    <p className="text-white font-bold text-[15px]">AI Kalori Analiz</p>
-                    <p className="text-gray-500 text-[11px]">{formatDate(dashDate)}</p>
-                  </div>
-                </div>
-                <div className="flex flex-col gap-4">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-gray-400 text-[13px]">
-                      <ScanLine size={14} className="text-[#a78bfa]" /> Analiz Edilen
-                    </div>
-                    <span className="text-gray-500 text-[13px] italic">— Veri yok</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-gray-400 text-[13px]">
-                      <Flame size={14} className="text-[#a78bfa]" /> Toplam Kalori
-                    </div>
-                    <span className="text-gray-500 text-[13px] italic">— Veri yok</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-gray-400 text-[13px]">
-                      <Sparkles size={14} className="text-[#a78bfa]" /> AI Önerisi
-                    </div>
-                    <span className="text-gray-500 text-[13px] italic">— Veri yok</span>
-                  </div>
-                </div>
-                <div className="mt-auto pt-3 border-t border-white/5">
-                  <span className="text-[11px] text-[#a78bfa]/60 flex items-center gap-1">
-                    <TrendingUp size={11} /> AI Kalori Analiz aktif olunca dolar
-                  </span>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-          {/* Bilgi Notu */}
-          <div className="mt-6 flex items-start gap-3 bg-[#161a28]/60 border border-[#2DD4BF]/10 rounded-xl px-5 py-4">
-            <Sparkles size={16} className="text-[#2DD4BF] mt-0.5 shrink-0" />
-            <p className="text-gray-400 text-[13px] leading-relaxed">
-              <span className="text-white font-semibold">Otomatik Entegrasyon:</span> Özellikler bölümündeki her sayfa aktif hale geldiğinde, buraya girilen günlük veriler otomatik olarak bu Dashboard'a yansıyacak.
-            </p>
-          </div>
-
-        </div>
-      </section>
+      <Dashboard user={user} />
 
       <Comments user={user} userProfile={userProfile} />
 

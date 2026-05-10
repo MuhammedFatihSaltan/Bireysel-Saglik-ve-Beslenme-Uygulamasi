@@ -5,6 +5,8 @@ import HomePage from './home/HomePage';
 import ProfilePage from './profile/ProfilePage';
 import SaglikTakipPage from './saglik_takip/SaglikTakipPage';
 import BeslenmePlaniPage from './beslenme_plani/BeslenmePlaniPage';
+import EgzersizRehberimPage from './egzersiz_rehberim/EgzersizRehberimPage';
+import KaloriAnalizPage from './kalori_analiz/KaloriAnalizPage';
 import { supabase } from './supabaseClient';
 
 function App() {
@@ -52,6 +54,14 @@ function App() {
         <Route 
           path="/beslenme" 
           element={session ? <BeslenmePlaniPage /> : <Navigate to="/" replace />} 
+        />
+        <Route 
+          path="/egzersiz" 
+          element={session ? <EgzersizRehberimPage /> : <Navigate to="/" replace />} 
+        />
+        <Route 
+          path="/ai-kalori" 
+          element={session ? <KaloriAnalizPage /> : <Navigate to="/" replace />} 
         />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
