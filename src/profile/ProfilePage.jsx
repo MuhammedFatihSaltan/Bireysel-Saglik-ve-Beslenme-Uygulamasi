@@ -73,12 +73,23 @@ const ProfilePage = () => {
     setCurrentAvatar(avatarUrl);
     
     try {
+      // 1. Update Auth Metadata
       const { data, error } = await supabase.auth.updateUser({
         data: { avatar_url: avatarUrl }
       });
-      
       if (error) throw error;
       setUser(data.user);
+
+      // 2. Update Profiles Table
+      const { error: profileError } = await supabase
+        .from('profiles')
+        .upsert({
+          id: data.user.id,
+          avatar_url: avatarUrl,
+          updated_at: new Date().toISOString()
+        });
+      if (profileError) console.error('Profile table sync error:', profileError.message);
+
     } catch (error) {
       console.error('Error updating avatar:', error.message);
     } finally {
@@ -92,11 +103,23 @@ const ProfilePage = () => {
     setCurrentAvatar(null);
     
     try {
+      // 1. Update Auth Metadata
       const { data, error } = await supabase.auth.updateUser({
-        data: { avatar_url: null } /* Nullifying the metadata field */
+        data: { avatar_url: null }
       });
       if (error) throw error;
       setUser(data.user);
+
+      // 2. Update Profiles Table
+      const { error: profileError } = await supabase
+        .from('profiles')
+        .upsert({
+          id: data.user.id,
+          avatar_url: null,
+          updated_at: new Date().toISOString()
+        });
+      if (profileError) console.error('Profile table sync error:', profileError.message);
+
     } catch (error) {
       console.error('Error removing avatar:', error.message);
     } finally {
@@ -117,6 +140,19 @@ const ProfilePage = () => {
     setProfileMessage({ type: '', text: '' });
 
     try {
+      // 1. Update Auth Metadata
+      const { data: updateData, error: authError } = await supabase.auth.updateUser({
+        data: {
+          gender: profile.gender,
+          age: parseInt(profile.age) || 0,
+          height: parseFloat(profile.height) || 0,
+          weight: parseFloat(profile.weight) || 0
+        }
+      });
+      if (authError) throw authError;
+      setUser(updateData.user);
+
+      // 2. Update Profiles Table
       const profileData = {
         id: user.id,
         username: user.user_metadata?.username,
@@ -124,7 +160,7 @@ const ProfilePage = () => {
         age: profile.age ? parseInt(profile.age, 10) : null,
         height: profile.height ? parseFloat(profile.height) : null,
         weight: profile.weight ? parseFloat(profile.weight) : null,
-        updated_at: new Date()
+        updated_at: new Date().toISOString()
       };
 
       const { error } = await supabase
@@ -140,7 +176,7 @@ const ProfilePage = () => {
       setTimeout(() => setProfileMessage({ type: '', text: '' }), 3000);
     } catch (error) {
       console.error('Error saving profile:', error.message);
-      setProfileMessage({ type: 'error', text: 'Kayıt sırasında bir hata oluştu.' });
+      setProfileMessage({ type: 'error', text: 'Kayıt sırasında bir hata oluştu: ' + error.message });
     } finally {
       setSavingProfile(false);
     }

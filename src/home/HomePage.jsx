@@ -90,6 +90,27 @@ const HomePage = () => {
     };
     
     fetchUserData();
+
+    // Realtime subscription for profiles
+    const profileChannel = supabase
+      .channel('public_profiles_changes')
+      .on('postgres_changes', { 
+        event: '*', 
+        schema: 'public', 
+        table: 'profiles' 
+      }, (payload) => {
+        // If the change belongs to the current user, update local state
+        supabase.auth.getUser().then(({ data: { user: currentUser } }) => {
+          if (currentUser && payload.new && payload.new.id === currentUser.id) {
+            setUserProfile(payload.new);
+          }
+        });
+      })
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(profileChannel);
+    };
   }, []);
 
   const handleLogout = async () => {

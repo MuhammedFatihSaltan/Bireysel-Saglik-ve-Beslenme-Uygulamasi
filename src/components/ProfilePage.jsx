@@ -32,11 +32,11 @@ const ProfilePage = () => {
       generateRandomAvatars(); // Initialize random avatars
 
       // Fetch user profile from the profiles table
-      const { data: profileData, error } = await supabase
+      const { data: profileData } = await supabase
         .from('profiles')
         .select('*')
         .eq('id', user.id)
-        .single();
+        .maybeSingle();
       
       if (profileData) {
         setProfile({
@@ -115,6 +115,19 @@ const ProfilePage = () => {
     setProfileMessage({ type: '', text: '' });
 
     try {
+      // 1. Update Auth Metadata
+      const { data: updateData, error: authError } = await supabase.auth.updateUser({
+        data: {
+          gender: profile.gender,
+          age: parseInt(profile.age) || 0,
+          height: parseFloat(profile.height) || 0,
+          weight: parseFloat(profile.weight) || 0
+        }
+      });
+      if (authError) throw authError;
+      setUser(updateData.user);
+
+      // 2. Update Profiles Table
       const profileData = {
         id: user.id,
         username: user.user_metadata?.username,
@@ -122,7 +135,7 @@ const ProfilePage = () => {
         age: profile.age ? parseInt(profile.age, 10) : null,
         height: profile.height ? parseFloat(profile.height) : null,
         weight: profile.weight ? parseFloat(profile.weight) : null,
-        updated_at: new Date()
+        updated_at: new Date().toISOString()
       };
 
       const { error } = await supabase

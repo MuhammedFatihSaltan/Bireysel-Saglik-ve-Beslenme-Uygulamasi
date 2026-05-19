@@ -93,6 +93,9 @@ const BeslenmePlaniPage = () => {
             chronic: formData.chronicDiseases,
             allergies: formData.allergies,
             medications: formData.medications,
+            snack: formData.snack,
+            cookingSetup: formData.cookingSetup,
+            waterIntake: formData.waterIntake
           }),
           calorie_goal: formData.calorieGoal ? parseInt(formData.calorieGoal) : null,
           calorie_intake: formData.calorieIntake ? parseInt(formData.calorieIntake) : null,
@@ -142,6 +145,9 @@ const BeslenmePlaniPage = () => {
       chronicDiseases: medical.chronic || '',
       allergies:       medical.allergies || '',
       medications:     medical.medications || '',
+      snack:           medical.snack || 'Evet',
+      cookingSetup:    medical.cookingSetup || 'Mutfak var',
+      waterIntake:     medical.waterIntake || '',
     }));
     setSelectedRecord(h);
     setAiResponse('');
