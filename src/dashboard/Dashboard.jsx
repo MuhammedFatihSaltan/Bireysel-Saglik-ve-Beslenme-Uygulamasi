@@ -152,6 +152,21 @@ const Dashboard = ({ user }) => {
     };
 
     fetchDashboardData();
+
+    // Realtime subscriptions for all dashboard tables
+    const tables = ['health_metrics', 'nutrition_plans', 'exercise_plans', 'kalori_analiz_gecmisi'];
+    const channels = tables.map(table => 
+      supabase
+        .channel(`${table}_realtime_web_dash`)
+        .on('postgres_changes', { event: '*', schema: 'public', table }, () => {
+          fetchDashboardData();
+        })
+        .subscribe()
+    );
+
+    return () => {
+      channels.forEach(ch => supabase.removeChannel(ch));
+    };
   }, [dashDate, user]);
 
   return (

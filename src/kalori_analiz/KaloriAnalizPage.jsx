@@ -18,17 +18,42 @@ const KaloriAnalizPage = () => {
   const fileInputRef = useRef(null);
 
   useEffect(() => {
-    const fetchUser = async () => {
+    const fetchUserAndHistory = async () => {
       const { data: { user } } = await supabase.auth.getUser();
       setUser(user);
-    };
-    fetchUser();
 
-    // Load history from localStorage
-    const savedHistory = localStorage.getItem('kaloriHistory');
-    if (savedHistory) {
-      setHistory(JSON.parse(savedHistory));
-    }
+      if (user) {
+        const { data, error } = await supabase
+          .from('kalori_analiz_gecmisi')
+          .select('*')
+          .eq('user_id', user.id)
+          .order('created_at', { ascending: false });
+        
+        if (!error && data) {
+          // Sync database data to history state
+          const formattedData = data.map(item => ({
+            id: item.id,
+            date: item.created_at,
+            category: item.ogun,
+            yiyecek: item.yiyecek_ismi,
+            gramaj: item.gramaj,
+            kalori: item.kalori,
+            protein: item.protein,
+            karbonhidrat: item.karbonhidrat,
+            yag: item.yag,
+            kisa_analiz: item.kisa_analiz
+          }));
+          setHistory(formattedData);
+        }
+      } else {
+        // Fallback to localStorage if no user
+        const savedHistory = localStorage.getItem('kaloriHistory');
+        if (savedHistory) {
+          setHistory(JSON.parse(savedHistory));
+        }
+      }
+    };
+    fetchUserAndHistory();
   }, []);
 
   const handleDragOver = (e) => {
